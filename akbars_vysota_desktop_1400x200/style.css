@@ -1,0 +1,69 @@
+@font-face{font-family:"SuisseIntl";src:url("fonts/SuisseIntl_Regular.otf") format("opentype");font-style:normal;font-weight:400;font-display:swap}
+:root{--cycle:8s;--red:#E63434}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;width:100%;height:auto}
+.click-area{width:100%;height:200px;position:relative;cursor:pointer;overflow:hidden;background:linear-gradient(to bottom,#3c7db7 0%,#7dbce8 100%);-webkit-tap-highlight-color:transparent}
+.banner{width:1400px;height:200px;position:relative;margin:0 auto;overflow:hidden;isolation:isolate;background:transparent}
+/* One original facade, anchored at the exact approved Figma final position. */
+.building{position:absolute;z-index:1;left:694px;top:-100px;width:605px;height:auto;max-width:none;transform:translate3d(0,30px,0);-webkit-transform:translate3d(0,30px,0);transform-origin:center center;will-change:opacity,transform,clip-path;pointer-events:none;opacity:0;animation:houseLift var(--cycle) linear infinite both,houseVisibility var(--cycle) linear infinite both,houseClip var(--cycle) linear infinite both;-webkit-animation:houseLift var(--cycle) linear infinite both,houseVisibility var(--cycle) linear infinite both,houseClip var(--cycle) linear infinite both;animation-fill-mode:both;-webkit-animation-fill-mode:both}
+.brand-mark,.sales-label,.vysota-title,.street-label{display:block;position:absolute;z-index:3;max-width:none;pointer-events:none;opacity:0;animation-fill-mode:both;-webkit-animation-fill-mode:both;will-change:opacity,transform}
+.brand-mark{left:100px;top:39px;width:87px;height:87px;animation:brandEnter var(--cycle) ease-in-out infinite both;-webkit-animation:brandEnter var(--cycle) ease-in-out infinite both}
+.sales-label{left:274px;top:19px;width:201px;height:23px;animation:salesEnter var(--cycle) cubic-bezier(.22,.61,.36,1) infinite both;-webkit-animation:salesEnter var(--cycle) cubic-bezier(.22,.61,.36,1) infinite both}
+.vysota-title{left:274px;top:51.26px;width:274.09px;height:90.92px;animation:titleEnter var(--cycle) cubic-bezier(.22,.61,.36,1) infinite both;-webkit-animation:titleEnter var(--cycle) cubic-bezier(.22,.61,.36,1) infinite both}
+.street-label{left:485.4px;top:19px;width:62px;height:20px;animation:streetEnter var(--cycle) cubic-bezier(.22,.61,.36,1) infinite both;-webkit-animation:streetEnter var(--cycle) cubic-bezier(.22,.61,.36,1) infinite both}
+.legal{position:absolute;z-index:4;left:100px;top:155px;width:536px;min-height:30px;font:400 11px/9.9px "SuisseIntl",Arial,sans-serif;letter-spacing:-.22px;color:rgba(255,255,255,.8);white-space:normal;overflow:visible;text-align:left;opacity:0;pointer-events:none;will-change:opacity;animation:legalEnter var(--cycle) linear infinite both;-webkit-animation:legalEnter var(--cycle) linear infinite both;animation-fill-mode:both;-webkit-animation-fill-mode:both}
+/* Full-viewport brand strip lifts from below the 200px click-area. */
+.bottom-band{position:absolute;z-index:5;inset:auto 0 0 0;width:100%;height:12px;background:var(--red);pointer-events:none;transform:translate3d(0,12px,0);-webkit-transform:translate3d(0,12px,0);will-change:opacity,transform;animation:bandLift var(--cycle) ease-out infinite both;-webkit-animation:bandLift var(--cycle) ease-out infinite both;animation-fill-mode:both;-webkit-animation-fill-mode:both}
+/* QUICK v0.6: original 30px/2s rise; ease-in-out exit 7.10-7.90s, invisible reset 7.90-8.00s. */
+@-webkit-keyframes houseLift{
+0%{-webkit-transform:translate3d(0,30px,0);transform:translate3d(0,30px,0);-webkit-animation-timing-function:cubic-bezier(.15,.58,.28,1)}
+25%,98.75%{-webkit-transform:translate3d(0,0,0);transform:translate3d(0,0,0)}
+100%{-webkit-transform:translate3d(0,30px,0);transform:translate3d(0,30px,0)}
+}
+@keyframes houseLift{
+0%{transform:translate3d(0,30px,0);animation-timing-function:cubic-bezier(.15,.58,.28,1)}
+25%,98.75%{transform:translate3d(0,0,0)}
+100%{transform:translate3d(0,30px,0)}
+}
+@-webkit-keyframes houseVisibility{
+0%{opacity:0}
+1.25%{opacity:.36}
+3.75%{opacity:.9}
+6.25%{opacity:1}88.75%{opacity:1;animation-timing-function:ease-in-out;-webkit-animation-timing-function:ease-in-out}
+98.75%,100%{opacity:0}
+}
+@keyframes houseVisibility{
+0%{opacity:0}
+1.25%{opacity:.36}
+3.75%{opacity:.9}
+6.25%{opacity:1}88.75%{opacity:1;animation-timing-function:ease-in-out;-webkit-animation-timing-function:ease-in-out}
+98.75%,100%{opacity:0}
+}
+@-webkit-keyframes houseClip{
+0%{-webkit-clip-path:inset(42% 0 0 0);clip-path:inset(42% 0 0 0)}
+3.75%{-webkit-clip-path:inset(8% 0 0 0);clip-path:inset(8% 0 0 0)}
+6.25%,98.75%{-webkit-clip-path:inset(0 0 0 0);clip-path:inset(0 0 0 0)}
+100%{-webkit-clip-path:inset(42% 0 0 0);clip-path:inset(42% 0 0 0)}
+}
+@keyframes houseClip{
+0%{-webkit-clip-path:inset(42% 0 0 0);clip-path:inset(42% 0 0 0)}
+3.75%{-webkit-clip-path:inset(8% 0 0 0);clip-path:inset(8% 0 0 0)}
+6.25%,98.75%{-webkit-clip-path:inset(0 0 0 0);clip-path:inset(0 0 0 0)}
+100%{-webkit-clip-path:inset(42% 0 0 0);clip-path:inset(42% 0 0 0)}
+}
+/* The original entry motion is preserved; only the 7.10-7.90s exit is adjusted. */
+@-webkit-keyframes brandEnter{0%,1.25%,100%{opacity:0;-webkit-transform:translateY(7px) scale(.97)}12.5%{opacity:1;-webkit-transform:translateY(0) scale(1)}88.75%{opacity:1;-webkit-transform:translateY(0) scale(1);animation-timing-function:ease-in-out;-webkit-animation-timing-function:ease-in-out}98.75%{opacity:0;-webkit-transform:translateY(0) scale(1)}}
+@keyframes brandEnter{0%,1.25%,100%{opacity:0;transform:translateY(7px) scale(.97)}12.5%{opacity:1;transform:translateY(0) scale(1)}88.75%{opacity:1;transform:translateY(0) scale(1);animation-timing-function:ease-in-out;-webkit-animation-timing-function:ease-in-out}98.75%{opacity:0;transform:translateY(0) scale(1)}}
+@-webkit-keyframes salesEnter{0%,3.75%,100%{opacity:0;-webkit-transform:translateY(7px)}16.25%{opacity:1;-webkit-transform:translateY(0)}88.75%{opacity:1;-webkit-transform:translateY(0);animation-timing-function:ease-in-out;-webkit-animation-timing-function:ease-in-out}98.75%{opacity:0;-webkit-transform:translateY(0)}}
+@keyframes salesEnter{0%,3.75%,100%{opacity:0;transform:translateY(7px)}16.25%{opacity:1;transform:translateY(0)}88.75%{opacity:1;transform:translateY(0);animation-timing-function:ease-in-out;-webkit-animation-timing-function:ease-in-out}98.75%{opacity:0;transform:translateY(0)}}
+/* No scaling on delicate title strokes. The corrected original V counter remains intact. */
+@-webkit-keyframes titleEnter{0%,8.75%,100%{opacity:0;-webkit-transform:translateY(5px)}21.25%{opacity:1;-webkit-transform:translateY(0)}88.75%{opacity:1;-webkit-transform:translateY(0);animation-timing-function:ease-in-out;-webkit-animation-timing-function:ease-in-out}98.75%{opacity:0;-webkit-transform:translateY(0)}}
+@keyframes titleEnter{0%,8.75%,100%{opacity:0;transform:translateY(5px)}21.25%{opacity:1;transform:translateY(0)}88.75%{opacity:1;transform:translateY(0);animation-timing-function:ease-in-out;-webkit-animation-timing-function:ease-in-out}98.75%{opacity:0;transform:translateY(0)}}
+@-webkit-keyframes streetEnter{0%,13.75%,100%{opacity:0;-webkit-transform:translateY(5px)}25%{opacity:1;-webkit-transform:translateY(0)}88.75%{opacity:1;-webkit-transform:translateY(0);animation-timing-function:ease-in-out;-webkit-animation-timing-function:ease-in-out}98.75%{opacity:0;-webkit-transform:translateY(0)}}
+@keyframes streetEnter{0%,13.75%,100%{opacity:0;transform:translateY(5px)}25%{opacity:1;transform:translateY(0)}88.75%{opacity:1;transform:translateY(0);animation-timing-function:ease-in-out;-webkit-animation-timing-function:ease-in-out}98.75%{opacity:0;transform:translateY(0)}}
+/* Legal typography and entry are identical; only the smooth 800ms final fade. */
+@-webkit-keyframes legalEnter{0%,15%,100%{opacity:0}27.5%{opacity:1}88.75%{opacity:1;animation-timing-function:ease-in-out;-webkit-animation-timing-function:ease-in-out}98.75%{opacity:0}}
+@keyframes legalEnter{0%,15%,100%{opacity:0}27.5%{opacity:1}88.75%{opacity:1;animation-timing-function:ease-in-out;-webkit-animation-timing-function:ease-in-out}98.75%{opacity:0}}
+/* Red strip: identical 0-0.8s upward lift; smooth 800ms fade only. */
+@-webkit-keyframes bandLift{0%{opacity:1;-webkit-transform:translate3d(0,12px,0);transform:translate3d(0,12px,0)}10%{opacity:1;-webkit-transform:translate3d(0,0,0);transform:translate3d(0,0,0)}88.75%{opacity:1;-webkit-transform:translate3d(0,0,0);transform:translate3d(0,0,0);animation-timing-function:ease-in-out;-webkit-animation-timing-function:ease-in-out}98.75%{opacity:0;-webkit-transform:translate3d(0,0,0);transform:translate3d(0,0,0)}100%{opacity:0;-webkit-transform:translate3d(0,12px,0);transform:translate3d(0,12px,0)}}
+@keyframes bandLift{0%{opacity:1;transform:translate3d(0,12px,0)}10%{opacity:1;transform:translate3d(0,0,0)}88.75%{opacity:1;transform:translate3d(0,0,0);animation-timing-function:ease-in-out;-webkit-animation-timing-function:ease-in-out}98.75%{opacity:0;transform:translate3d(0,0,0)}100%{opacity:0;transform:translate3d(0,12px,0)}}
