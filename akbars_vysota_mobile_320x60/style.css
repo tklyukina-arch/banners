@@ -1,0 +1,128 @@
+@font-face{font-family:"SuisseIntl";src:url("fonts/SuisseIntl_Regular.otf") format("opentype");font-weight:400;font-style:normal;font-display:swap}
+:root{--cycle:12s;--red:#E63434}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;width:100%;height:auto}
+.click-area{position:relative;width:100%;height:60px;overflow:hidden;cursor:pointer;background:linear-gradient(to bottom,#204579 -27px,#5aa1dd 37.8px,#ffffff 113.4px);-webkit-tap-highlight-color:transparent}
+.banner{position:relative;width:320px;height:60px;margin:0 auto;overflow:hidden;isolation:isolate}
+/* Source alpha cut-out, scaled proportionally to the mobile mask group width. */
+.building{position:absolute;left:185px;top:-14px;width:146.895065px;height:auto;display:block;max-width:none;pointer-events:none;opacity:0;transform:translateY(9px);-webkit-transform:translateY(9px);will-change:opacity,transform;animation:houseLift var(--cycle) linear infinite both,houseAlpha var(--cycle) linear infinite both;-webkit-animation:houseLift var(--cycle) linear infinite both,houseAlpha var(--cycle) linear infinite both}
+.brand-mark,.sales-label,.vysota-title,.street-label{display:block;position:absolute;pointer-events:none;opacity:0;will-change:opacity;object-fit:contain;object-position:left center;animation-fill-mode:both;-webkit-animation-fill-mode:both}
+.brand-mark{left:12.30005px;top:18.69966px;width:26.100000px;height:26.099918px;animation:brandAlpha var(--cycle) linear infinite both;-webkit-animation:brandAlpha var(--cycle) linear infinite both}
+/* Existing Manrope-derived vector outlines from desktop; mobile Figma text slots. */
+.sales-label{left:76px;top:11px;width:61px;height:8px;animation:salesAlpha var(--cycle) linear infinite both;-webkit-animation:salesAlpha var(--cycle) linear infinite both}
+.vysota-title{left:76px;top:21.87915px;width:82.227989px;height:27.276068px;animation:titleAlpha var(--cycle) linear infinite both;-webkit-animation:titleAlpha var(--cycle) linear infinite both}
+.street-label{left:139.420704px;top:11.834351px;width:23.879284px;height:6px;object-position:left top;animation:streetAlpha var(--cycle) linear infinite both;-webkit-animation:streetAlpha var(--cycle) linear infinite both}
+.bottom-band{position:absolute;left:0;bottom:0;width:100%;height:3.6px;background:var(--red);pointer-events:none;opacity:0;transform:translateY(3.6px);-webkit-transform:translateY(3.6px);will-change:opacity,transform;animation:bandLift var(--cycle) linear infinite both,bandAlpha var(--cycle) linear infinite both;-webkit-animation:bandLift var(--cycle) linear infinite both,bandAlpha var(--cycle) linear infinite both}
+/* User-accepted QUICK deviation: retain x4/y16/w316. Four explicit Figma lines. */
+.legal{position:absolute;left:4px;top:16px;width:316px;font:400 10px/9.6px "SuisseIntl",Arial,sans-serif;letter-spacing:-.2px;color:#FFFFFF;text-align:left;white-space:pre-wrap;overflow:visible;pointer-events:none;opacity:0;will-change:opacity;animation:legalAlpha var(--cycle) linear infinite both;-webkit-animation:legalAlpha var(--cycle) linear infinite both}
+@-webkit-keyframes houseLift{
+0%{-webkit-transform:translateY(9px);animation-timing-function:cubic-bezier(.15,.58,.28,1);transform:translateY(9px);animation-timing-function:cubic-bezier(.15,.58,.28,1);-webkit-animation-timing-function:cubic-bezier(.15,.58,.28,1)}
+16.6666666667%,99.1666666667%{-webkit-transform:translateY(0);transform:translateY(0)}
+100%{-webkit-transform:translateY(9px);transform:translateY(9px)}
+}
+@keyframes houseLift{
+0%{transform:translateY(9px);animation-timing-function:cubic-bezier(.15,.58,.28,1)}
+16.6666666667%,99.1666666667%{transform:translateY(0)}
+100%{transform:translateY(9px)}
+}
+@-webkit-keyframes houseAlpha{
+0%{opacity:0}
+0.8333333333%{opacity:.36}
+2.5%{opacity:.9}
+4.1666666667%{opacity:1}
+43.3333333333%{opacity:1;animation-timing-function:ease-in-out;-webkit-animation-timing-function:ease-in-out}
+50%,100%{opacity:0}
+}
+@keyframes houseAlpha{
+0%{opacity:0}
+0.8333333333%{opacity:.36}
+2.5%{opacity:.9}
+4.1666666667%{opacity:1}
+43.3333333333%{opacity:1;animation-timing-function:ease-in-out}
+50%,100%{opacity:0}
+}
+@-webkit-keyframes brandAlpha{
+0%,0.8333333333%{opacity:0;animation-timing-function:ease-out;-webkit-animation-timing-function:ease-out}
+8.3333333333%{opacity:1}
+43.3333333333%{opacity:1;animation-timing-function:ease-in-out;-webkit-animation-timing-function:ease-in-out}
+50%,100%{opacity:0}
+}
+@keyframes brandAlpha{
+0%,0.8333333333%{opacity:0;animation-timing-function:ease-out}
+8.3333333333%{opacity:1}
+43.3333333333%{opacity:1;animation-timing-function:ease-in-out}
+50%,100%{opacity:0}
+}
+@-webkit-keyframes salesAlpha{
+0%,2.5%{opacity:0;animation-timing-function:ease-out;-webkit-animation-timing-function:ease-out}
+10.8333333333%{opacity:1}
+43.3333333333%{opacity:1;animation-timing-function:ease-in-out;-webkit-animation-timing-function:ease-in-out}
+50%,100%{opacity:0}
+}
+@keyframes salesAlpha{
+0%,2.5%{opacity:0;animation-timing-function:ease-out}
+10.8333333333%{opacity:1}
+43.3333333333%{opacity:1;animation-timing-function:ease-in-out}
+50%,100%{opacity:0}
+}
+@-webkit-keyframes titleAlpha{
+0%,5.8333333333%{opacity:0;animation-timing-function:ease-out;-webkit-animation-timing-function:ease-out}
+14.1666666667%{opacity:1}
+43.3333333333%{opacity:1;animation-timing-function:ease-in-out;-webkit-animation-timing-function:ease-in-out}
+50%,100%{opacity:0}
+}
+@keyframes titleAlpha{
+0%,5.8333333333%{opacity:0;animation-timing-function:ease-out}
+14.1666666667%{opacity:1}
+43.3333333333%{opacity:1;animation-timing-function:ease-in-out}
+50%,100%{opacity:0}
+}
+@-webkit-keyframes streetAlpha{
+0%,9.1666666667%{opacity:0;animation-timing-function:ease-out;-webkit-animation-timing-function:ease-out}
+16.6666666667%{opacity:1}
+43.3333333333%{opacity:1;animation-timing-function:ease-in-out;-webkit-animation-timing-function:ease-in-out}
+50%,100%{opacity:0}
+}
+@keyframes streetAlpha{
+0%,9.1666666667%{opacity:0;animation-timing-function:ease-out}
+16.6666666667%{opacity:1}
+43.3333333333%{opacity:1;animation-timing-function:ease-in-out}
+50%,100%{opacity:0}
+}
+@-webkit-keyframes bandLift{
+0%{-webkit-transform:translateY(3.6px);animation-timing-function:ease-out;transform:translateY(3.6px);animation-timing-function:ease-out;-webkit-animation-timing-function:ease-out}
+6.6666666667%,99.1666666667%{-webkit-transform:translateY(0);transform:translateY(0)}
+100%{-webkit-transform:translateY(3.6px);transform:translateY(3.6px)}
+}
+@keyframes bandLift{
+0%{transform:translateY(3.6px);animation-timing-function:ease-out}
+6.6666666667%,99.1666666667%{transform:translateY(0)}
+100%{transform:translateY(3.6px)}
+}
+@-webkit-keyframes bandAlpha{
+0%{opacity:0}
+0.0083333333%{opacity:1}
+43.3333333333%{opacity:1;animation-timing-function:ease-in-out;-webkit-animation-timing-function:ease-in-out}
+50%,100%{opacity:0}
+}
+@keyframes bandAlpha{
+0%{opacity:0}
+0.0083333333%{opacity:1}
+43.3333333333%{opacity:1;animation-timing-function:ease-in-out}
+50%,100%{opacity:0}
+}
+@-webkit-keyframes legalAlpha{
+0%,50%{opacity:0;animation-timing-function:ease-in-out;-webkit-animation-timing-function:ease-in-out}
+54.1666666667%{opacity:1}
+92.5%{opacity:1;animation-timing-function:ease-in-out;-webkit-animation-timing-function:ease-in-out}
+99.1666666667%,100%{opacity:0}
+}
+@keyframes legalAlpha{
+0%,50%{opacity:0;animation-timing-function:ease-in-out}
+54.1666666667%{opacity:1}
+92.5%{opacity:1;animation-timing-function:ease-in-out}
+99.1666666667%,100%{opacity:0}
+}
+
+/* Required invisible mobile technical stripe; no animation or visible content. */
+.tech-stripe{position:absolute;left:0;top:0;width:320px;height:18px;background:var(--red);opacity:0;pointer-events:none}
