@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="authoring-tool" content="Adobe_Animate_CC">
+<title>Югтаун — ЖК Канада — Desktop 1200×200</title>
+<link rel="stylesheet" href="style.css">
+<script nonce="%request.eid1%">
+var flashVars = {
+  reference: "%request.reference%",
+  link: "%banner.user1%",
+  target: "%banner.target%",
+  rnd: parseInt("%request.place_random%") || parseInt("%system.random%"),
+  events: [
+    "",
+    "%banner.event1%",
+    "%banner.event2%",
+    "%banner.event3%",
+    "%banner.event4%",
+    "%banner.event5%",
+    "%banner.event6%",
+    "%banner.event7%",
+    "%banner.event8%",
+    "%banner.event9%",
+    "%banner.event10%",
+    "%banner.event11%",
+    "%banner.event12%",
+    "%banner.event13%",
+    "%banner.event14%",
+    "%banner.event15%",
+    "%banner.event16%",
+    "%banner.event17%",
+    "%banner.event18%",
+    "%banner.event19%",
+    "%banner.event20%",
+    "%banner.event21%",
+    "%banner.event22%",
+    "%banner.event23%",
+    "%banner.event24%",
+    "%banner.event25%",
+    "%banner.event26%",
+    "%banner.event27%",
+    "%banner.event28%",
+    "%banner.event29%",
+    "%banner.event30%"
+  ]
+};
+</script>
+<script nonce="%request.eid1%" type="text/javascript" src="https://banners.adfox.ru/files/adfox_HTML5.js"></script>
+<script nonce="%request.eid1%" src="https://cdn.cian.site/media/adfox/createjs.min.js"></script>
+<script nonce="%request.eid1%" src="script.js"></script>
+<script nonce="%request.eid1%">
+var canvas, stage, exportRoot, anim_container, dom_overlay_container, fnStartAnimation;
+function init() {
+  if (!document.fonts || typeof document.fonts.load !== "function") {
+    console.error("Myriad Pro Font Loading API is unavailable; CreateJS animation was not started.");
+    return;
+  }
+  Promise.all([
+    document.fonts.load("700 48px \"Myriad Pro\"", "НОВЫЙ КАМЕРНЫЙ КВАРТАЛ «КАНАДА» ПЛАНИРОВКИ ПОВЫШЕННОГО КОМФОРТА ПРИВАТНОСТЬ И ПЕРВАЯ ЛИНИЯ У РЕКИ"),
+    document.fonts.load("400 13px \"Myriad Pro\"", "Реклама. Рекламодатель и застройщик ООО «СЗ «КВС-Московский», ИНН 7802683107. Проектная декларация на сайте наш.дом.рф")
+  ]).then(function(fontResults) {
+    return document.fonts.ready.then(function() {
+      if (!fontResults[0].length || !fontResults[1].length ||
+          !document.fonts.check("700 48px \"Myriad Pro\"", "НОВЫЙ КАМЕРНЫЙ") ||
+          !document.fonts.check("400 13px \"Myriad Pro\"", "Реклама.")) {
+        throw new Error("One or both local Myriad Pro font faces did not load.");
+      }
+      startComposition();
+    });
+  }).catch(function(error) {
+    console.error("Myriad Pro font loading failed; CreateJS animation was not started.", error);
+  });
+}
+function startComposition() {
+  canvas = document.getElementById("canvas");
+  anim_container = document.getElementById("animation_container");
+  dom_overlay_container = document.getElementById("dom_overlay_container");
+  var comp = AdobeAn.getComposition("2D19E59416AC4633895BFFCE1D87CDF9");
+  var lib = comp.getLibrary();
+  var loader = new createjs.LoadQueue(false);
+  loader.addEventListener("fileload", function(evt) { handleFileLoad(evt, comp); });
+  loader.addEventListener("complete", function(evt) { handleComplete(evt, comp); });
+  loader.loadManifest(lib.properties.manifest);
+}
+function handleFileLoad(evt, comp) {
+  var images = comp.getImages();
+  if (evt && evt.item.type == "image") { images[evt.item.id] = evt.result; }
+}
+function handleComplete(evt, comp) {
+  var lib = comp.getLibrary();
+  var ss = comp.getSpriteSheet();
+  var queue = evt.target;
+  var ssMetadata = lib.ssMetadata;
+  for (var i = 0; i < ssMetadata.length; i++) {
+    ss[ssMetadata[i].name] = new createjs.SpriteSheet({"images": [queue.getResult(ssMetadata[i].name)], "frames": ssMetadata[i].frames});
+  }
+  exportRoot = new lib._100prx200_cian_desktop();
+  stage = new lib.Stage(canvas);
+  stage.enableMouseOver();
+  fnStartAnimation = function() {
+    stage.addChild(exportRoot);
+    createjs.Ticker.framerate = lib.properties.fps;
+    createjs.Ticker.addEventListener("tick", stage);
+  };
+  AdobeAn.makeResponsive(false, "both", false, 1, [canvas, anim_container, dom_overlay_container]);
+  AdobeAn.compositionLoaded(lib.properties.id);
+  fnStartAnimation();
+}
+window.addEventListener("load", init);
+</script>
+</head>
+<body>
+  <div id="animation_container">
+    <canvas id="canvas" width="1200" height="200"></canvas>
+    <div id="dom_overlay_container"></div>
+    <div id="click-area" class="click-area" aria-label="Открыть предложение"></div>
+  </div>
+</body>
+</html>
