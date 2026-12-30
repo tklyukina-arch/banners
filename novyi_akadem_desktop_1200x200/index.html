@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Новый Академ · Desktop 1200×200</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="click-area">
+    <div class="banner">
+      <div class="bundle s1">
+        <img class="photo" src="images/novyi_akadem_01_1200x200.jpg" alt="" draggable="false">
+        <div class="wash"></div>
+      </div>
+      <div class="bundle s2" style="opacity:0">
+        <img class="photo" src="images/novyi_akadem_02_1200x200.jpg" alt="" draggable="false">
+        <div class="wash"></div>
+      </div>
+      <div class="bundle s3" style="opacity:0">
+        <img class="photo" src="images/novyi_akadem_03_1200x200.jpg" alt="" draggable="false">
+        <div class="wash"></div>
+      </div>
+      <img class="mark" style="opacity:0" alt="Новый Академ" src="images/novyi_akadem_white.png" draggable="false">
+      <div class="greeting" style="opacity:0">С Новым!</div>
+      <div class="veil"></div>
+      <img class="developer" alt="СМ Сити" src="images/sm_city.jpg" draggable="false">
+      <div class="legal">РЕКЛАМА. РЕКЛАМОДАТЕЛЬ ООО «СИТИМАРКЕТИНГ». ИНН 2464155544. ЗАСТРОЙЩИК ООО «СЗ «НОВЫЙ ГОРОД». ПРОЕКТНЫЕ ДЕКЛАРАЦИИ НА НАШ.ДОМ.РФ.</div>
+    </div>
+  </div>
+  <script nonce="%request.eid1%">
+(function () {
+  "use strict";
+  const clickArea = document.querySelector(".click-area");
+  function start() {
+    clickArea.classList.add("ready");
+  }
+
+  const images = Array.from(document.images, function (image) {
+    if (image.decode) return image.decode();
+    if (image.complete) return Promise.resolve();
+    return new Promise(function (resolve) {
+      image.addEventListener("load", resolve, { once: true });
+      image.addEventListener("error", resolve, { once: true });
+    });
+  });
+  if (document.fonts) {
+    images.push(document.fonts.load("500 13px Din", "РЕКЛАМА"));
+    images.push(document.fonts.load("700 62px Nexa", "С Новым!"));
+  }
+  Promise.all(images).then(start, start);
+})();
+  </script>
+  <script nonce="%request.eid1%">var flashVars={reference:"%request.reference%",link:"%banner.user1%",target:"%banner.target%",rnd:parseInt("%request.place_random%")||parseInt("%system.random%"),events:["","%banner.event1%","%banner.event2%","%banner.event3%","%banner.event4%","%banner.event5%","%banner.event6%","%banner.event7%","%banner.event8%","%banner.event9%","%banner.event10%","%banner.event11%","%banner.event12%","%banner.event13%","%banner.event14%","%banner.event15%","%banner.event16%","%banner.event17%","%banner.event18%","%banner.event19%","%banner.event20%","%banner.event21%","%banner.event22%","%banner.event23%","%banner.event24%","%banner.event25%","%banner.event26%","%banner.event27%","%banner.event28%","%banner.event29%","%banner.event30%"]};</script>
+  <script nonce="%request.eid1%" type="text/javascript" src="https://banners.adfox.ru/files/adfox_HTML5.js"></script>
+  <script nonce="%request.eid1%" src="script.js"></script>
+</body>
+</html>
