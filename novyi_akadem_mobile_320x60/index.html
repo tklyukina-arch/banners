@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Новый Академ · Mobile 320×60</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="click-area">
+    <div class="banner">
+      <canvas width="960" height="180" role="img" aria-labelledby="brand title developer legal"></canvas>
+      <div class="technical-strip" aria-hidden="true"></div>
+      <div hidden>
+        <img id="couple" src="images/couple.jpg" alt="">
+        <img id="facade" src="images/facade.jpg" alt="">
+        <img id="developer" src="images/sm_city.jpg" alt="СМ Сити">
+        <img id="brand" src="images/novyi_akadem_white.png" alt="Новый Академ">
+        <span id="title">С Новым!</span>
+        <div id="legal">
+          <span>РЕКЛАМА. РЕКЛАМОДАТЕЛЬ ООО «СИТИМАРКЕТИНГ».</span>
+          <span>ИНН 2464155544. ЗАСТРОЙЩИК ООО «СЗ «НОВЫЙ ГОРОД».</span>
+          <span>ПРОЕКТНЫЕ ДЕКЛАРАЦИИ НА НАШ.ДОМ.РФ.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script nonce="%request.eid1%">
+(function () {
+  "use strict";
+  const canvas = document.querySelector(".banner canvas");
+  const ctx = canvas.getContext("2d");
+  ctx.scale(3, 3);
+
+  const couple = document.getElementById("couple");
+  const facade = document.getElementById("facade");
+  const sm = document.getElementById("developer");
+  const brand = document.getElementById("brand");
+  const title = document.getElementById("title").textContent;
+  const lines = Array.from(document.querySelectorAll("#legal span"), line => line.textContent);
+  const titleFont = "700 33px Nexa";
+  const legalFont = "500 12px Din";
+  const period = 13000;
+  const clamp = x => Math.min(Math.max(x, 0), 1);
+
+  function layer(alpha, draw) {
+    if (alpha <= 0) return;
+    ctx.save();
+    ctx.globalAlpha *= clamp(alpha);
+    draw();
+    ctx.restore();
+  }
+
+  function photo(image, zoom, left, right, middleAlpha, endAlpha) {
+    ctx.drawImage(image, 160 - 160 * zoom, 30 - 30 * zoom, 320 * zoom, 60 * zoom);
+    const shade = ctx.createLinearGradient(left, 0, right, 0);
+    shade.addColorStop(0, "rgba(14,12,30,0)");
+    shade.addColorStop(.36, "rgba(14,12,30," + middleAlpha + ")");
+    shade.addColorStop(1, "rgba(14,12,30," + endAlpha + ")");
+    ctx.fillStyle = shade;
+    ctx.fillRect(0, 0, 320, 60);
+  }
+
+  function paint(time) {
+    const t = (time % 13 + 13) % 13;
+    function fade(start, end) {
+      const a = clamp((t - start) / (end - start));
+      return a * a * (3 - 2 * a);
+    }
+    function slide(start, end) {
+      return 1 - (1 - clamp((t - start) / (end - start))) ** 4;
+    }
+    const ad = 1 - fade(6.36, 6.98) * (1 - fade(12.41, 13));
+    const titleOut = fade(6.10, 6.60);
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, 0, 320, 60);
+    ctx.clip();
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "high";
+    ctx.fillStyle = "#22202A";
+    ctx.fillRect(0, 0, 320, 60);
+
+    layer(ad, () => {
+      if (t < 3.90 || t > 12.41) {
+        const zoom = 1 + .022 * (t > 12.41 ? 1 : 1 - slide(0, .98));
+        photo(couple, zoom, 187, 312, .46, .56);
+      }
+      if (t < 7) layer(fade(3.08, 3.90), () => {
+        photo(facade, 1 + .023 * (1 - fade(3.08, 4.5)), 80, 280, .42, .57);
+      });
+    });
+    layer(fade(0, .53) * (1 - fade(2.94, 3.48)), () => {
+      ctx.shadowColor = "rgba(8,9,24,.4)";
+      ctx.shadowBlur = 3 * ctx.getTransform().a;
+      ctx.drawImage(brand, 228, 4.7 + 4 * (1 - slide(0, .85)), 76, 76 * 547 / 822);
+    });
+    layer(fade(3.45, 3.98) * (1 - titleOut), () => {
+      ctx.shadowColor = "rgba(8,9,25,.58)";
+      ctx.shadowBlur = 3 * ctx.getTransform().a;
+      ctx.fillStyle = "white";
+      ctx.font = titleFont;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "alphabetic";
+      ctx.fillText(title, 217 - 9 * (1 - slide(3.45, 4.32)) + 5 * titleOut, 41.5);
+    });
+    layer(ad, () => ctx.drawImage(sm, 12, 20, 38, 38 * 189 / 200));
+    layer(.85 * fade(6.98, 7.36) * (1 - fade(12.04, 12.41)), () => {
+      ctx.fillStyle = "#fff";
+      ctx.font = legalFont;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "alphabetic";
+      lines.forEach((s, i) => ctx.fillText(s, 160, [28, 41, 53][i]));
+    });
+    ctx.restore();
+  }
+
+  let start;
+  function tick(stamp) {
+    if (start === undefined) start = stamp;
+    paint(((stamp - start) % period) / 1000);
+    requestAnimationFrame(tick);
+  }
+  const ready = [couple, facade, sm, brand].map(image => image.decode());
+  ready.push(document.fonts.load(titleFont, title), document.fonts.load(legalFont, lines.join(" ")));
+  Promise.all(ready).then(() => requestAnimationFrame(tick));
+})();
+  </script>
+  <script nonce="%request.eid1%">var flashVars={reference:"%request.reference%",link:"%banner.user1%",target:"%banner.target%",rnd:parseInt("%request.place_random%")||parseInt("%system.random%"),events:["","%banner.event1%","%banner.event2%","%banner.event3%","%banner.event4%","%banner.event5%","%banner.event6%","%banner.event7%","%banner.event8%","%banner.event9%","%banner.event10%","%banner.event11%","%banner.event12%","%banner.event13%","%banner.event14%","%banner.event15%","%banner.event16%","%banner.event17%","%banner.event18%","%banner.event19%","%banner.event20%","%banner.event21%","%banner.event22%","%banner.event23%","%banner.event24%","%banner.event25%","%banner.event26%","%banner.event27%","%banner.event28%","%banner.event29%","%banner.event30%"]};</script>
+  <script nonce="%request.eid1%" type="text/javascript" src="https://banners.adfox.ru/files/adfox_HTML5.js"></script>
+  <script nonce="%request.eid1%" src="script.js"></script>
+</body>
+</html>
