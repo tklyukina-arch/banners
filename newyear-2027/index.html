@@ -1,5 +1,5 @@
 <!doctype html><html lang="ru"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0909f7"><title>С Новым Годом! · 2027</title>
 <meta name="description" content="Коснись льда, зажги сердце и открой своё пожелание на 2027 год."><meta name="robots" content="noindex"><meta property="og:type" content="website"><meta property="og:title" content="С Новым Годом!"><meta property="og:description" content="Зажги сердце на льду и открой новогоднее пожелание."><meta property="og:image" content="https://tklyukina-arch.github.io/banners/newyear-2027/cover.jpg"><meta property="og:image:width" content="1080"><meta property="og:image:height" content="1350"><meta property="og:image:alt" content="Два фигуриста на снежном катке в цифрах 2027"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%E2%9D%84%EF%B8%8F%3C/text%3E%3C/svg%3E">
 <style>
@@ -37,27 +37,27 @@ main{width:100%;height:100vh;height:100dvh;min-height:290px;position:relative;di
 @keyframes fall{to{transform:translate(40px,110vh)}}
 footer{height:var(--foot);width:100%;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:10px;gap:15px;position:relative}
 .actions{display:flex;align-items:center;gap:12px}
-#hint,#share{display:flex;align-items:center;justify-content:center;height:54px;border-radius:32px;transition:transform .2s,box-shadow .3s}
+#hint{display:flex;align-items:center;justify-content:center;height:54px;border-radius:32px;transition:transform .2s,box-shadow .3s}
 #hint{width:auto;padding:0 25px 0 19px;line-height:1.1;font-family:inherit;font-size:1.08rem;font-weight:700;letter-spacing:-.02em;color:#080bb6;background:linear-gradient(180deg,#fff,#eff5ff);gap:10px;box-shadow:0 6px 26px #00035c55,inset 0 -2px 3px #afc8ff6e}
 #hint svg{height:33px;width:33px;stroke:none;fill:none;animation:wave 3.2s ease-in-out infinite;transform-origin:50% 85%}
 @keyframes wave{0%,55%,100%{transform:rotate(-8deg)}65%,84%{transform:rotate(11deg)}74%,93%{transform:rotate(-18deg)}}
-#share{width:54px;border:1px solid #ffffff72;background:#ffffff1a;color:white}
-#share svg{width:23px;height:23px}
-#hint:hover,#share:hover{transform:translateY(-2px);box-shadow:0 6px 23px #6488ff70}
-#hint:active,#share:active{transform:scale(.96)}
+
+
+#hint:hover{transform:translateY(-2px);box-shadow:0 6px 23px #6488ff70}
+#hint:active{transform:scale(.96)}
 #note{margin:0;text-align:center;text-wrap:balance;color:#e3ecff;padding:0 10px;font-size:clamp(.875rem,3.8vw,1rem);line-height:1.3}
 #note.show{animation:appear .38s ease-out}
 @keyframes appear{from{opacity:.12;transform:translateY(4px)}}
 #another{font-size:1rem}
 #stamp{letter-spacing:.23em}
 dialog{color-scheme:dark}
-#copy{display:none;width:min(90%,430px);border:0;border-radius:12px;padding:12px;background:white;color:#000881;font-size:1rem}
-@media (max-height:620px){:root{--foot:94px}footer{gap:9px;padding-top:5px}#hint,#share{height:46px}#share{width:46px}#note{font-size:.875rem}}
+
+@media (max-height:620px){:root{--foot:94px}footer{gap:9px;padding-top:5px}#hint{height:46px}#note{font-size:.875rem}}
 @media (orientation:landscape) and (max-height:570px){main{flex-direction:row}footer{width:43%;justify-content:center;height:auto}#scene{width:min(53vw,calc((100vh - var(--pad))* .8));width:min(53vw,calc((100dvh - var(--pad))* .8))}#hint{padding:0 15px 0 11px;font-size:1rem;gap:6px}.actions{gap:8px}#note{max-width:275px}}
 @media (prefers-reduced-motion:reduce){*,*::after{transition:none!important;animation:none!important}#flakes{display:none}}
 
 [hidden]{display:none!important}
-:root{--foot:146px}
+
 #scene.personal>img:first-child{
   -webkit-mask-image:linear-gradient(to bottom,transparent 12.5%,#000 16%,#000 97%,transparent);
   mask-image:linear-gradient(to bottom,transparent 12.5%,#000 16%,#000 97%,transparent)
@@ -71,68 +71,7 @@ dialog{color-scheme:dark}
 }
 #greeting span{display:block;width:max-content;max-width:none;letter-spacing:0}
 #who{margin-bottom:.015em}
-footer{gap:6px;padding-top:9px}
-#note{margin-top:5px}
-.personalize{display:flex;align-items:center;justify-content:center;gap:12px}
-#edit,#copyLink,#neutral{
-  display:inline-flex;align-items:center;justify-content:center;gap:6px;
-  min-height:40px;padding:0 6px;font-size:14px;font-weight:600;letter-spacing:-.012em;
-  color:#e4ecff;line-height:1.2
-}
-#copyLink{background:#ffffff1a;border:1px solid #ffffff47;border-radius:22px;padding:0 13px;color:white}
-#edit:hover span,#neutral:hover{text-decoration:underline;text-underline-offset:3px}
-#copyLink:hover{background:#ffffff30}
-#edit:active,#copyLink:active{transform:scale(.97)}
-#editor,#fallback{padding:36px 26px 26px;width:min(92vw,402px);max-height:92vh;max-height:92dvh;overflow:auto}
-.dismiss{position:absolute;right:9px;top:7px;width:42px;height:42px;font:26px/1 Arial,sans-serif}
-#editor h2,#fallback h2{font-size:clamp(23px,6.1vw,30px);letter-spacing:-.035em;margin:4px 0 23px}
-dialog label{font-size:15px;display:block;text-align:left;line-height:1.4;margin-bottom:7px;color:#e4f0ff}
-dialog input{
-  display:block;width:100%;padding:13px 15px;border-radius:15px;border:1px solid #ffffff70;
-  background:#00037569;color:#fff;caret-color:#fff;font:inherit;font-size:18px;min-height:50px
-}
-dialog input::placeholder{color:#c4cffaab}
-dialog input:focus{outline:2px solid #ccf2ff;outline-offset:2px}
-#error{color:#ffe1dc;text-align:left;font-size:14px;line-height:1.35;margin:10px 0 0}
-#error:empty{margin:0}
-#sample{font-size:clamp(21px,5.2vw,25px);font-weight:750;line-height:1.12;letter-spacing:-.025em;
-  min-height:3em;display:grid;place-items:center;margin:15px auto;white-space:pre-line;overflow-wrap:anywhere}
-.solid{display:block;width:100%;min-height:52px;padding:12px;border-radius:27px;font-weight:700;
-  letter-spacing:-.01em;font-size:16px;background:linear-gradient(#fff,#eaf3ff);color:#080bb6;box-shadow:0 8px 18px #00086766}
-.solid:active{transform:scale(.99)}
-#neutral{margin-top:9px}
-#address{font-size:16px}
-@media (max-width:374px){
-  .personalize{gap:5px}#edit,#copyLink{font-size:13px;padding:0 8px}
-  #editor,#fallback{padding:33px 18px 22px}
-  #note{font-size:13px}
-}
-@media (max-height:650px){
-  :root{--foot:124px}
-  footer{padding-top:4px;gap:4px}
-  #hint,#share{height:46px}#share{width:46px}#note{margin-top:3px;font-size:13px}
-  #edit,#copyLink{min-height:36px}
-}
-@media(max-width:355px) and (orientation:portrait){
-  :root{--foot:142px}
-  #hint{padding:0 17px 0 13px;font-size:16px;gap:6px}
-}
-@media(orientation:landscape) and (max-height:570px){
-  footer{gap:10px}
-  .personalize{flex-wrap:wrap;gap:4px}
-  #edit,#copyLink{font-size:13px;min-height:36px}
-  #editor,#fallback{padding:18px 25px 14px}
-  #editor h2,#fallback h2{font-size:23px;margin:0 0 8px}
-  #sample{margin:9px 0;font-size:20px;min-height:2.4em}
-  #neutral{margin-top:3px}
-  .solid{min-height:44px}
-}
-@media (orientation:landscape) and (max-width:600px){
-  #hint{font-size:14px;gap:3px;padding:0 10px 0 6px}#hint svg{width:28px}
-}
-@media (max-height:480px) and (orientation:portrait){
-  #editor{padding-top:25px}#editor h2{margin-bottom:10px}#sample{margin:8px 0;min-height:2.5em}
-}
+@media(max-width:355px) and (orientation:portrait){:root{--foot:118px}#note{font-size:13px}}
 
 </style></head>
 <body><main><div id="flakes" aria-hidden="true"></div>
@@ -152,40 +91,13 @@ dialog input:focus{outline:2px solid #ccf2ff;outline-offset:2px}
 <rect x="10.5" y="25" width="16.5" height="6.8" rx="3" fill="#bf0831"/>
 <path d="M14 27v3m3-3v3m3-3v3m3-3v3" stroke="#fe6176" stroke-width="1.15" stroke-linecap="round"/>
 </g></svg><span>Нажми на меня</span></button>
-<button id="share" type="button" aria-label="Поделиться открыткой" title="Поделиться открыткой"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8 9H5.5Q4 9 4 10.5v9Q4 21 5.5 21h13q1.5 0 1.5-1.5v-9Q20 9 18.5 9H16M12 14V2m-4.5 4.5L12 2l4.5 4.5"/></svg></button>
 </div>
 <p id="note" role="status">Коснись катка, снеговика или семёрки</p>
 
-<div class="personalize">
- <button id="edit" type="button" aria-haspopup="dialog">
-  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l5-1 12-12a2.1 2.1 0 0 0 0-3l-1-1a2.1 2.1 0 0 0-3 0L5 15zM15 5l4 4M4 20h15"/></svg>
-  <span>Добавить имя</span>
- </button>
- <button type="button" id="copyLink" hidden>Скопировать ссылку</button>
-</div>
 </footer>
 
 </main>
 <dialog id="wish" aria-labelledby="message"><button id="close" aria-label="Закрыть">×</button><div id="stamp">2027</div><p id="message" aria-live="polite"></p><button id="another">Ещё пожелание</button></dialog>
-<dialog id="editor" aria-labelledby="editorTitle">
-<form id="nameForm" novalidate>
-<button class="dismiss" id="cancel" type="button" aria-label="Закрыть">×</button>
-<h2 id="editorTitle">Кому открытка?</h2>
-<label for="recipient">Имя получателя</label>
-<input id="recipient" type="text" placeholder="Например, Маша" autocomplete="off" autocapitalize="words" spellcheck="false" aria-describedby="error" enterkeyhint="done" autofocus>
-<p id="error" role="alert"></p>
-<div id="sample" aria-live="polite">С Новым Годом!</div>
-<button type="submit" class="solid">Посмотреть открытку</button>
-<button type="button" id="neutral" hidden>Открытка без имени</button>
-</form>
-</dialog>
-<dialog id="fallback" aria-labelledby="fallbackTitle">
-<button class="dismiss" type="button" aria-label="Закрыть">×</button>
-<h2 id="fallbackTitle">Ссылка на открытку</h2>
-<label for="address">Скопируй ссылку и отправь в сообщении</label>
-<input id="address" readonly>
-</dialog>
-
 <script>
 (() => {
 
@@ -220,7 +132,7 @@ box.addEventListener('pointermove',e=>{if(!touch||!e.isPrimary)return;const p=lo
 box.addEventListener('pointerup',e=>{if(!touch||!e.isPrimary)return;let p=loc(e);if(!touch.drag)trigger(touch.id,p.x,p.y);touch=null});
 box.onpointercancel=()=>touch=null;
 for(let z of document.querySelectorAll('.zone'))z.onclick=e=>{if(!e.detail||!window.PointerEvent)trigger(z.id)};
-const note=$('#note'), share=$('#share');
+const note=$('#note');
 function say(msg){note.textContent=msg;note.classList.remove('show');void note.offsetWidth;note.classList.add('show')}
 const directions=['В семёрке спрятано пожелание','Проведи по открытке и нарисуй светом','Коснись катка, чтобы зажечь сердце','Нажми на снеговика — он помашет рукой'];
 let action=0;
@@ -288,46 +200,16 @@ render()
 ;
 (() => {
   'use strict';
-  const editor = $('#editor'), input = $('#recipient'), form = $('#nameForm');
-  const fallback = $('#fallback'), address = $('#address'), edit = $('#edit');
+  const publicKey = 'MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE7k88Y6g58be0k+yY/h+MkjCai4PO4MdBSfiJGN3Jm5TeJNCmnp91zMbclCQfzPxgyn/X2jm+AG72x2/IFvdQjA==';
+  const keyParams = {name:'ECDSA',namedCurve:'P-256'};
+  const verifyParams = {name:'ECDSA',hash:'SHA-256'};
   const greeting = $('#greeting'), who = $('#who'), salute = $('#salute');
-  const universal = 'С Новым Годом!', directionsText = note.textContent;
-  const background = box.querySelector('img'), originalAlt = background.alt;
+  const cover = box.querySelector('img'), originalAlt = cover.alt;
   const welcome = box.getAttribute('aria-label');
-  const copy = $('#copyLink');
-  let current = '';
+  const defaultHint = note.textContent;
+  let revision = 0;
+  let verificationKey;
 
-  // A fragment stays in the browser. No list of names, storage or remote calls.
-  function validate(raw) {
-    const name = raw.normalize('NFC').trim().replace(/\s+/gu, ' ');
-    if (!name) return { error: 'Введи имя получателя' };
-    if (Array.from(name).length > 32) return { error: 'Сократи имя до 32 символов' };
-    if (!/^\p{L}[\p{L}\p{M} .’'ʼ‐‑–-]*$/u.test(name) || /[-’'ʼ‐‑–]$/u.test(name)) {
-      return { error: 'Введи имя без цифр и специальных символов' };
-    }
-    return { name };
-  }
-  function textFor(name) {
-    return name ? name + ', с Новым Годом!' : universal;
-  }
-  function fragment(name) {
-    return name ? '#to=' + encodeURIComponent(name).replace(/'/g, '%27') : '';
-  }
-  function shareUrl() {
-    const url = new URL(location.href);
-    url.search = '';
-    url.hash = fragment(current);
-    return url.href;
-  }
-  function show(modal) {
-    if (modal.open) return;
-    if (modal.showModal) modal.showModal();
-    else modal.setAttribute('open', '');
-  }
-  function close(modal) {
-    if (modal.close) modal.close();
-    else modal.removeAttribute('open');
-  }
   function fit() {
     if (greeting.hidden) return;
     const width = box.getBoundingClientRect().width;
@@ -338,100 +220,56 @@ render()
       line.style.fontSize = width * size * ratio + 'px';
     }
   }
-  function display(name, preview = false) {
-    current = name;
-    document.title = textFor(name) + ' · 2027';
-    background.alt = name ? '2027' : originalAlt;
-    box.setAttribute('aria-label', welcome.replace(universal, textFor(name)));
+
+  function display(name) {
+    const title = name ? name + ', с Новым Годом!' : 'С Новым Годом!';
+    document.title = title + ' · 2027';
+    cover.alt = name ? '2027' : originalAlt;
+    box.setAttribute('aria-label', welcome.replace('С Новым Годом!', title));
     who.textContent = name ? name + ',' : '';
-    box.classList.toggle('personal', !!name);
+    box.classList.toggle('personal',!!name);
     greeting.hidden = !name;
     fit();
-    copy.hidden = !(name && preview);
-    $('#edit span').textContent = name ? (preview ? 'Изменить имя' : 'Создать свою') : 'Добавить имя';
-    say(directionsText);
   }
-  function updateSample(force = false) {
-    const {name, error} = validate(input.value);
-    const invalid = (force || input.value.trim()) && error;
-    $('#error').textContent = invalid || '';
-    input.setAttribute('aria-invalid', invalid ? 'true' : 'false');
-    $('#sample').textContent = name ? name + ',\nс Новым Годом!' : universal;
-    return name;
+  function decode(value) {
+    return Uint8Array.from(atob(value.replace(/-/g,'+').replace(/_/g,'/')), c=>c.charCodeAt(0));
   }
-  function openEditor() {
-    input.value = current;
-    $('#neutral').hidden = !current;
-    updateSample();
-    show(editor);
-    input.focus();
-    input.select();
+  async function getName(fragment) {
+    const match = /^#gift=([A-Za-z0-9_-]{1,180})\.([A-Za-z0-9_-]{86})\.2$/.exec(fragment);
+    if (!match) return '';
+    const [, encoded, token] = match;
+    const bytes = decode(token);
+    const canonical = btoa(String.fromCharCode(...bytes)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/g,'');
+    if (canonical !== token) return '';
+    if (!verificationKey) verificationKey = crypto.subtle.importKey('spki',decode(publicKey),keyParams,false,['verify']);
+    const message = new TextEncoder().encode('ice-2027/v2/' + encoded);
+    const verified = await crypto.subtle.verify(verifyParams,await verificationKey,bytes,message);
+    if (!verified) return '';
+    return new TextDecoder('utf-8',{fatal:true}).decode(decode(encoded));
   }
-  function setRecipient(name) {
-    close(editor);
-    const url = new URL(location.href);
-    url.hash = fragment(name);
-    history.replaceState(null, '', url.href);
-    display(name, true);
-  }
-  function loadRecipient() {
-    for (const modal of [editor, fallback, dialog]) if (modal.open) close(modal);
-    const data = new URLSearchParams(location.hash.slice(1));
-    display(validate(data.get('to') || '').name || '');
-    if (location.hash === '#edit') openEditor();
-  }
-  form.addEventListener('submit', event => {
-    event.preventDefault();
-    const name = updateSample(true);
-    if (!name) return input.focus();
-    setRecipient(name);
-  });
-  input.oninput = () => updateSample();
-  edit.onclick = openEditor;
-  $('#neutral').onclick = () => setRecipient('');
-  for (const modal of [editor, fallback]) {
-    modal.querySelector('.dismiss').onclick = () => close(modal);
-    modal.addEventListener('click', event => {
-      if (event.target !== modal) return;
-      const r = modal.getBoundingClientRect();
-      if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom)
-        close(modal);
-    });
-  }
-  editor.addEventListener('close', () => {
-    if (location.hash === '#edit') history.replaceState(null, '', location.pathname + location.search);
-  });
-  async function copyUrl() {
-    const url = shareUrl();
+  async function loadCard() {
+    const seq = ++revision;
+    const fragment = location.hash;
+    if (dialog.open) dialog.close();
+    display('');
+    if (!fragment.startsWith('#gift=')) {
+      say(defaultHint);
+      return;
+    }
     try {
-      await navigator.clipboard.writeText(url);
-      say(current ? 'Ссылка с именем скопирована' : 'Ссылка на открытку скопирована');
+      const name = await getName(fragment);
+      if (seq!==revision) return;
+      display(name);
+      say(name ? defaultHint : 'Проверь, полностью ли скопирована ссылка');
     } catch {
-      address.value = url;
-      show(fallback);
-      address.focus();
-      address.select();
-      address.setSelectionRange(0, url.length);
+      if (seq===revision) say('Открой ссылку в обычном браузере');
     }
   }
-  address.onclick = () => address.select();
-  copy.onclick = copyUrl;
-  share.onclick = async () => {
-    if (navigator.share) {
-      try {
-        await navigator.share({title: textFor(current), url: shareUrl()});
-        return;
-      } catch (error) {
-        if (error.name === 'AbortError') return;
-      }
-    }
-    await copyUrl();
-  };
-  window.addEventListener('hashchange', loadRecipient);
+  window.addEventListener('hashchange',loadCard);
   if (window.ResizeObserver) new ResizeObserver(fit).observe(box);
   else window.addEventListener('resize', fit);
   if (document.fonts) document.fonts.ready.then(fit);
-  loadRecipient();
+  loadCard();
 })();
 
 })();

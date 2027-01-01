@@ -1,5 +1,5 @@
 [hidden]{display:none!important}
-:root{--foot:146px}
+
 #scene.personal>img:first-child{
   -webkit-mask-image:linear-gradient(to bottom,transparent 12.5%,#000 16%,#000 97%,transparent);
   mask-image:linear-gradient(to bottom,transparent 12.5%,#000 16%,#000 97%,transparent)
@@ -13,65 +13,4 @@
 }
 #greeting span{display:block;width:max-content;max-width:none;letter-spacing:0}
 #who{margin-bottom:.015em}
-footer{gap:6px;padding-top:9px}
-#note{margin-top:5px}
-.personalize{display:flex;align-items:center;justify-content:center;gap:12px}
-#edit,#copyLink,#neutral{
-  display:inline-flex;align-items:center;justify-content:center;gap:6px;
-  min-height:40px;padding:0 6px;font-size:14px;font-weight:600;letter-spacing:-.012em;
-  color:#e4ecff;line-height:1.2
-}
-#copyLink{background:#ffffff1a;border:1px solid #ffffff47;border-radius:22px;padding:0 13px;color:white}
-#edit:hover span,#neutral:hover{text-decoration:underline;text-underline-offset:3px}
-#copyLink:hover{background:#ffffff30}
-#edit:active,#copyLink:active{transform:scale(.97)}
-#editor,#fallback{padding:36px 26px 26px;width:min(92vw,402px);max-height:92vh;max-height:92dvh;overflow:auto}
-.dismiss{position:absolute;right:9px;top:7px;width:42px;height:42px;font:26px/1 Arial,sans-serif}
-#editor h2,#fallback h2{font-size:clamp(23px,6.1vw,30px);letter-spacing:-.035em;margin:4px 0 23px}
-dialog label{font-size:15px;display:block;text-align:left;line-height:1.4;margin-bottom:7px;color:#e4f0ff}
-dialog input{
-  display:block;width:100%;padding:13px 15px;border-radius:15px;border:1px solid #ffffff70;
-  background:#00037569;color:#fff;caret-color:#fff;font:inherit;font-size:18px;min-height:50px
-}
-dialog input::placeholder{color:#c4cffaab}
-dialog input:focus{outline:2px solid #ccf2ff;outline-offset:2px}
-#error{color:#ffe1dc;text-align:left;font-size:14px;line-height:1.35;margin:10px 0 0}
-#error:empty{margin:0}
-#sample{font-size:clamp(21px,5.2vw,25px);font-weight:750;line-height:1.12;letter-spacing:-.025em;
-  min-height:3em;display:grid;place-items:center;margin:15px auto;white-space:pre-line;overflow-wrap:anywhere}
-.solid{display:block;width:100%;min-height:52px;padding:12px;border-radius:27px;font-weight:700;
-  letter-spacing:-.01em;font-size:16px;background:linear-gradient(#fff,#eaf3ff);color:#080bb6;box-shadow:0 8px 18px #00086766}
-.solid:active{transform:scale(.99)}
-#neutral{margin-top:9px}
-#address{font-size:16px}
-@media (max-width:374px){
-  .personalize{gap:5px}#edit,#copyLink{font-size:13px;padding:0 8px}
-  #editor,#fallback{padding:33px 18px 22px}
-  #note{font-size:13px}
-}
-@media (max-height:650px){
-  :root{--foot:124px}
-  footer{padding-top:4px;gap:4px}
-  #hint,#share{height:46px}#share{width:46px}#note{margin-top:3px;font-size:13px}
-  #edit,#copyLink{min-height:36px}
-}
-@media(max-width:355px) and (orientation:portrait){
-  :root{--foot:142px}
-  #hint{padding:0 17px 0 13px;font-size:16px;gap:6px}
-}
-@media(orientation:landscape) and (max-height:570px){
-  footer{gap:10px}
-  .personalize{flex-wrap:wrap;gap:4px}
-  #edit,#copyLink{font-size:13px;min-height:36px}
-  #editor,#fallback{padding:18px 25px 14px}
-  #editor h2,#fallback h2{font-size:23px;margin:0 0 8px}
-  #sample{margin:9px 0;font-size:20px;min-height:2.4em}
-  #neutral{margin-top:3px}
-  .solid{min-height:44px}
-}
-@media (orientation:landscape) and (max-width:600px){
-  #hint{font-size:14px;gap:3px;padding:0 10px 0 6px}#hint svg{width:28px}
-}
-@media (max-height:480px) and (orientation:portrait){
-  #editor{padding-top:25px}#editor h2{margin-bottom:10px}#sample{margin:8px 0;min-height:2.5em}
-}
+@media(max-width:355px) and (orientation:portrait){:root{--foot:118px}#note{font-size:13px}}

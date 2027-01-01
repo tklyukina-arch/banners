@@ -30,7 +30,7 @@ box.addEventListener('pointermove',e=>{if(!touch||!e.isPrimary)return;const p=lo
 box.addEventListener('pointerup',e=>{if(!touch||!e.isPrimary)return;let p=loc(e);if(!touch.drag)trigger(touch.id,p.x,p.y);touch=null});
 box.onpointercancel=()=>touch=null;
 for(let z of document.querySelectorAll('.zone'))z.onclick=e=>{if(!e.detail||!window.PointerEvent)trigger(z.id)};
-const note=$('#note'), share=$('#share');
+const note=$('#note');
 function say(msg){note.textContent=msg;note.classList.remove('show');void note.offsetWidth;note.classList.add('show')}
 const directions=['В семёрке спрятано пожелание','Проведи по открытке и нарисуй светом','Коснись катка, чтобы зажечь сердце','Нажми на снеговика — он помашет рукой'];
 let action=0;
