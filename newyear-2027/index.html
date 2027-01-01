@@ -1,0 +1,110 @@
+<!doctype html><html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0909f7"><title>С Новым Годом! · 2027</title>
+<meta name="description" content="Коснись льда, зажги сердце и открой своё пожелание на 2027 год."><meta name="robots" content="noindex"><meta property="og:type" content="website"><meta property="og:title" content="С Новым Годом!"><meta property="og:description" content="Зажги сердце на льду и открой новогоднее пожелание."><meta property="og:image" content="https://tklyukina-arch.github.io/banners/newyear-2027/cover.jpg"><meta property="og:image:width" content="1080"><meta property="og:image:height" content="1350"><meta property="og:image:alt" content="Два фигуриста на снежном катке в цифрах 2027"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%E2%9D%84%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#03067f;color:white;font-family:Arial,sans-serif;overflow:hidden}
+main{width:100%;height:100vh;height:100dvh;display:grid;place-content:center;background:radial-gradient(ellipse at 50% 20%,#2021ff,#0406bf 62%,#02055c);padding-bottom:env(safe-area-inset-bottom)}
+#scene{position:relative;width:min(100vw,calc((100vh - 60px)*.80028));width:min(100vw,calc((100dvh - 62px - env(safe-area-inset-bottom))* .80028));aspect-ratio:1122/1402;isolation:isolate;touch-action:none;user-select:none;container-type:inline-size;box-shadow:0 12px 55px #01004454;border-radius:3%;overflow:hidden}
+@media(max-aspect-ratio:4/5){#scene{border-radius:0}}
+#scene>img,canvas{position:absolute;width:100%;height:100%;inset:0;pointer-events:none}
+#scene #rink{width:41.00178%;height:32.81027%;left:49.0196%;top:19.97147%;clip-path:ellipse(49.5% 49.5% at 50% 50%)}
+button{color:inherit;font:inherit;cursor:pointer;background:none;border:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.zone{position:absolute;border-radius:50%;touch-action:none}
+.zone:focus-visible{outline:2px solid white;outline-offset:-3px}
+#lake{left:49%;top:20%;width:41%;height:33%}#man{left:5%;top:69%;width:29%;height:21%}
+#seven{left:50%;width:46%;top:55%;height:41%;border-radius:10%}
+#hint{display:flex}
+#hint svg{height:20px;fill:none;stroke:#e5f4ff;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+dialog{background:linear-gradient(145deg,#1739d9eb,#040981f5);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid #ffffff59;border-radius:30px;text-align:center;width:min(88vw,445px);color:white;padding:40px 24px 32px;box-shadow:inset 0 1px 5px #ffffff20,0 20px 70px #00054678;max-height:92dvh}
+dialog::backdrop{background:#010a553b;backdrop-filter:blur(5px)}
+dialog[open]{animation:show .38s ease-out both}
+@keyframes show{from{opacity:0;transform:translateY(14px) scale(.96)}}
+#close{position:absolute;top:10px;right:10px;font-size:25px;width:42px;height:42px}
+#stamp{letter-spacing:.32em;font-size:14px;color:#c3eaff;font-weight:600}
+#message{font:normal clamp(24px,6.8vw,33px)/1.16 Georgia,serif;text-wrap:balance;margin:22px auto 28px}
+#another{padding:13px 23px;border-radius:40px;background:white;color:#090ea6;font-size:15px;font-weight:600}
+:root{color-scheme:dark;--foot:116px;--pad:calc(env(safe-area-inset-top,0px) + env(safe-area-inset-bottom,0px))}
+html,body{height:100%;margin:0;background:#030bb0}
+body{overflow:auto;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+main{width:100%;height:100vh;height:100dvh;min-height:290px;position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;overflow:hidden;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);background:radial-gradient(ellipse at 50% 30%,#0001fa 0%,#0001f8 33%,#0009bb 72%,#000776 104%)}
+#scene{flex:none;cursor:pointer;width:min(100vw,calc((100vh - var(--foot) - var(--pad)) * .80028));width:min(100vw,calc((100dvh - var(--foot) - var(--pad)) * .80028));border-radius:0;box-shadow:none;-webkit-touch-callout:none;aspect-ratio:1122/1402;isolation:isolate}
+#scene>img:first-child{-webkit-mask-image:linear-gradient(to bottom,transparent,#000 4%,#000 97%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 4%,#000 97%,transparent)}
+#scene{-webkit-mask-image:linear-gradient(to right,transparent,#000 3%,#000 97%,transparent);mask-image:linear-gradient(to right,transparent,#000 3%,#000 97%,transparent)}
+#scene button{z-index:2}
+#flakes{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#flakes i{position:absolute;top:-8px;width:3px;height:3px;border-radius:50%;background:#fff;animation:fall var(--dur) linear infinite;animation-delay:var(--offset)}
+@keyframes fall{to{transform:translate(40px,110vh)}}
+footer{height:var(--foot);width:100%;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:10px;gap:15px;position:relative}
+.actions{display:flex;align-items:center;gap:12px}
+#hint,#share{display:flex;align-items:center;justify-content:center;height:54px;border-radius:32px;transition:transform .2s,box-shadow .3s}
+#hint{width:auto;padding:0 25px 0 19px;line-height:1.1;font-family:inherit;font-size:1.08rem;font-weight:700;letter-spacing:-.02em;color:#080bb6;background:linear-gradient(180deg,#fff,#eff5ff);gap:10px;box-shadow:0 6px 26px #00035c55,inset 0 -2px 3px #afc8ff6e}
+#hint svg{height:33px;width:33px;stroke:none;fill:none;animation:wave 3.2s ease-in-out infinite;transform-origin:50% 85%}
+@keyframes wave{0%,55%,100%{transform:rotate(-8deg)}65%,84%{transform:rotate(11deg)}74%,93%{transform:rotate(-18deg)}}
+#share{width:54px;border:1px solid #ffffff72;background:#ffffff1a;color:white}
+#share svg{width:23px;height:23px}
+#hint:hover,#share:hover{transform:translateY(-2px);box-shadow:0 6px 23px #6488ff70}
+#hint:active,#share:active{transform:scale(.96)}
+#note{margin:0;text-align:center;text-wrap:balance;color:#e3ecff;padding:0 10px;font-size:clamp(.875rem,3.8vw,1rem);line-height:1.3}
+#note.show{animation:appear .38s ease-out}
+@keyframes appear{from{opacity:.12;transform:translateY(4px)}}
+#another{font-size:1rem}
+#stamp{letter-spacing:.23em}
+dialog{color-scheme:dark}
+#copy{display:none;width:min(90%,430px);border:0;border-radius:12px;padding:12px;background:white;color:#000881;font-size:1rem}
+@media (max-height:620px){:root{--foot:94px}footer{gap:9px;padding-top:5px}#hint,#share{height:46px}#share{width:46px}#note{font-size:.875rem}}
+@media (orientation:landscape) and (max-height:570px){main{flex-direction:row}footer{width:43%;justify-content:center;height:auto}#scene{width:min(53vw,calc((100vh - var(--pad))* .8));width:min(53vw,calc((100dvh - var(--pad))* .8))}#hint{padding:0 15px 0 11px;font-size:1rem;gap:6px}.actions{gap:8px}#note{max-width:275px}}
+@media (prefers-reduced-motion:reduce){*,*::after{transition:none!important;animation:none!important}#flakes{display:none}}
+</style><link rel="stylesheet" href="names.css"></head>
+<body><main><div id="flakes" aria-hidden="true"></div>
+<div id="scene" role="group" aria-label="С Новым Годом! Фигуристы танцуют внутри снежного нуля. Проведите по открытке, чтобы рисовать светом.">
+<img alt="С Новым Годом! 2027" src="snow.webp"><img id="rink" alt="" src="dance.webp">
+<h1 id="greeting" hidden><span id="who" dir="auto"></span><span id="salute">с Новым Годом!</span></h1>
+<canvas width="1122" height="1402"></canvas>
+<button id="lake" class="zone" aria-label="Зажечь сердце на льду"></button><button id="man" class="zone" aria-label="Помахать снеговику"></button><button id="seven" class="zone" aria-label="Открыть пожелание"></button>
+</div>
+<footer>
+<div class="actions">
+<button id="hint" type="button"><svg aria-hidden="true" viewBox="0 0 36 36">
+<g transform="rotate(-16 18 19)">
+<path d="M12 27C8 24 6 22 3.8 17.7C2.5 14.5 6 12 8.6 14.6L11 17V11C11 1 28 1 28 11V19Q28 25 24 28Z" fill="#ec1939"/>
+<path d="M27 8q1 14-13 18l9 2c5-3 6-13 4-20" fill="#bf0831"/>
+<path d="M19.5 10v11m-5-8 10 5m-10 0 10-5" stroke="white" stroke-width="1.6" stroke-linecap="round"/>
+<rect x="10.5" y="25" width="16.5" height="6.8" rx="3" fill="#bf0831"/>
+<path d="M14 27v3m3-3v3m3-3v3m3-3v3" stroke="#fe6176" stroke-width="1.15" stroke-linecap="round"/>
+</g></svg><span>Нажми на меня</span></button>
+<button id="share" type="button" aria-label="Поделиться открыткой" title="Поделиться открыткой"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8 9H5.5Q4 9 4 10.5v9Q4 21 5.5 21h13q1.5 0 1.5-1.5v-9Q20 9 18.5 9H16M12 14V2m-4.5 4.5L12 2l4.5 4.5"/></svg></button>
+</div>
+<p id="note" role="status">Коснись катка, снеговика или семёрки</p>
+
+<div class="personalize">
+ <button id="edit" type="button" aria-haspopup="dialog">
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l5-1 12-12a2.1 2.1 0 0 0 0-3l-1-1a2.1 2.1 0 0 0-3 0L5 15zM15 5l4 4M4 20h15"/></svg>
+  <span>Добавить имя</span>
+ </button>
+ <button type="button" id="copyLink" hidden>Скопировать ссылку</button>
+</div>
+</footer>
+
+</main>
+<dialog id="wish" aria-labelledby="message"><button id="close" aria-label="Закрыть">×</button><div id="stamp">2027</div><p id="message" aria-live="polite"></p><button id="another">Ещё пожелание</button></dialog>
+<dialog id="editor" aria-labelledby="editorTitle">
+<form id="nameForm" novalidate>
+<button class="dismiss" id="cancel" type="button" aria-label="Закрыть">×</button>
+<h2 id="editorTitle">Кому открытка?</h2>
+<label for="recipient">Имя получателя</label>
+<input id="recipient" type="text" placeholder="Например, Маша" autocomplete="off" autocapitalize="words" spellcheck="false" aria-describedby="error" enterkeyhint="done" autofocus>
+<p id="error" role="alert"></p>
+<div id="sample" aria-live="polite">С Новым Годом!</div>
+<button type="submit" class="solid">Посмотреть открытку</button>
+<button type="button" id="neutral" hidden>Открытка без имени</button>
+</form>
+</dialog>
+<dialog id="fallback" aria-labelledby="fallbackTitle">
+<button class="dismiss" type="button" aria-label="Закрыть">×</button>
+<h2 id="fallbackTitle">Ссылка на открытку</h2>
+<label for="address">Скопируй ссылку и отправь в сообщении</label>
+<input id="address" readonly>
+</dialog>
+
+<script src="ice.js"></script><script src="names.js"></script></body></html>
